@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  background: #0b0b0f;
+  color: #ececf1;
+}
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: saturate(140%) blur(6px);
+  background: rgba(255,255,255,0.03);
+}
+.logo {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.site-header nav a {
+  color: #c7c7d4;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+.hero {
+  padding: 80px 22px;
+}
+.hero h1 {
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.05;
+  max-width: 920px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
