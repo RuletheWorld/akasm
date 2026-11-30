@@ -1,0 +1,23 @@
+name: Deploy portfolio preview
+
+on:
+  push:
+    branches:
+      - portfolio-preview
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out portfolio
+        uses: actions/checkout@v4
+
+      - name: Deploy preview to Cloudflare Pages
+        run: npx wrangler@4 pages deploy . --project-name=akasm --branch=portfolio-preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
